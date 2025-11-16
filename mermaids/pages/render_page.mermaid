@@ -1,0 +1,11 @@
+flowchart LR
+    A[Usuário acessa /pagina/<slug>] --> B[View recebe o slug]
+    B --> C[Busca Page no banco]
+    C --> D{Página existe?}
+    D -- Não --> E[Retorna 404]
+    D -- Sim --> F[Renderiza template page_detail.html]
+    F --> G[Exibe título, conteúdo, link IG, link WhatsApp]
+    F --> H{Tem imagem?}
+    H -- Não --> I[Renderiza header padrão]
+    H -- Sim --> J[Renderiza imagem como background]
+

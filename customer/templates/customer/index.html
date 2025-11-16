@@ -1,0 +1,117 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crie sua Página Profissional | MakeYourSite</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'customer/css/site.css' %}">
+</head>
+
+<body class="bg-light">
+
+    <!-- Hero -->
+    <header class="py-5 bg-primary text-white">
+        <div class="container text-center py-5">
+            <h1 class="fw-bold display-4">Crie sua Página Profissional em Minutos</h1>
+            <p class="lead mt-3">
+                Um sistema simples, rápido e profissional para você divulgar seus serviços, portfólio ou negócio.
+                Sem complicação. Sem precisar saber programação.
+            </p>
+
+            <div class="mt-4">
+                <a href="{% url 'customer:register_view' %}" class="btn btn-light btn-lg px-4 fw-bold me-2">
+                    Criar Minha Página
+                </a>
+                <a href="#personalizado" class="btn btn-outline-light btn-lg px-4">
+                    Página Personalizada
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seções -->
+    <main class="container my-5">
+
+        <!-- Como funciona -->
+        <section class="my-5 text-center">
+            <h2 class="fw-bold mb-4">Como Funciona?</h2>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="fw-bold">1️⃣ Crie sua conta</h5>
+                            <p>Cadastre-se de forma rápida para acessar o painel do usuário.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="fw-bold">2️⃣ Edite sua página</h5>
+                            <p>Adicione foto, descrição, links, WhatsApp e informações importantes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="fw-bold">3️⃣ Publique e compartilhe</h5>
+                            <p>Receba seu link exclusivo e compartilhe com clientes e seguidores.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefícios -->
+        <section class="my-5">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="fw-bold">Por que criar sua página aqui?</h2>
+                    <ul class="list-unstyled mt-3">
+                        <li class="mb-2">✔ Layout profissional e responsivo</li>
+                        <li class="mb-2">✔ Link exclusivo para divulgar nas redes sociais</li>
+                        <li class="mb-2">✔ Painel simples e fácil de editar</li>
+                        <li class="mb-2">✔ Ideal para profissionais autônomos e pequenos negócios</li>
+                        <li class="mb-2">✔ Hospedagem incluída</li>
+                    </ul>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="{% static 'customer/images/preview.png' %}" class="img-fluid rounded shadow" alt="Exemplo de página">
+                </div>
+            </div>
+        </section>
+
+        <!-- Página Personalizada -->
+        <section id="personalizado" class="my-5">
+            <div class="p-4 p-md-5 bg-white shadow rounded text-center">
+                <h2 class="fw-bold">Quer algo totalmente personalizado?</h2>
+                <p class="mt-3">
+                    Além da página padrão, oferecemos desenvolvimento <strong>100% personalizado</strong>
+                    para quem deseja um site exclusivo e projetado sob medida.
+                </p>
+
+                <a href="https://wa.me/5599999999999" class="btn btn-success btn-lg mt-3">
+                    Solicitar Orçamento
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="py-4 bg-dark text-center text-white">
+        <p class="text-center mt-3">
+            Already have an account? <a href="{% url 'customer:register_view' %}">register here</a>
+        </p>
+        <p class="mb-0">© {{ year }} MakeYourSite — Todos os direitos reservados</p>
+    </footer>
+
+</body>
+</html>

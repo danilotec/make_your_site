@@ -1,0 +1,38 @@
+flowchart LR
+    subgraph Models
+        M1[User]
+        M2[Page<br>- owner<br>- title<br>- content<br>- image<br>- instagram_link<br>- whatsapp_number]
+    end
+
+    subgraph Views
+        V1[login_view]
+        V2[register_view]
+        V3[create_page_view]
+        V4[edit_page_view]
+        V5[page_public_view]
+        V6[logout_view]
+    end
+
+    subgraph Templates
+        T1[login.html]
+        T2[register.html]
+        T3[create_page.html]
+        T4[edit_page.html]
+        T5[page_view.html]
+        T6[base.html]
+    end
+
+    M2 --> V3
+    M2 --> V4
+    M2 --> V5
+
+    V1 --> T1
+    V2 --> T2
+    V3 --> T3
+    V4 --> T4
+    V5 --> T5
+    V6 --> T1
+
+    V3 --> M2
+    V4 --> M2
+    V5 --> M2

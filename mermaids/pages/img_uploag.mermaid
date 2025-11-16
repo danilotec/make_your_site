@@ -1,0 +1,9 @@
+flowchart LR
+    A[Usuário abre criação de página] --> B[View carrega PageForm vazio]
+    B --> C[Usuário preenche dados + envia imagem]
+    C --> D[POST enviado com request.FILES]
+    D --> E{Form válido?}
+    E -- Não --> F[Retorna erros do form]
+    E -- Sim --> G[Salva Page no banco]
+    G --> H[Imagem salva em MEDIA_ROOT/pages/]
+    H --> I[Redireciona para página criada]

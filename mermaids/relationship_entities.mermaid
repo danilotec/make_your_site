@@ -1,0 +1,21 @@
+erDiagram
+    USER ||--o| PAGE : "possui 1"
+    
+    USER {
+        int id
+        string username
+        string password
+        string email
+        string first_name
+        string last_name
+    }
+
+    PAGE {
+        int id
+        int owner_id FK
+        string title
+        text content
+        string image
+        string instagram_link
+        string whatsapp_number
+    }

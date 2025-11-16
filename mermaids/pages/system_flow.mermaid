@@ -1,0 +1,8 @@
+flowchart LR
+    A[Usuário cria conta] --> B[Cria sua página profissional]
+    B --> C[Form envia dados + imagem]
+    C --> D[View salva no banco]
+    D --> E[Página publicada em /usuario/slug]
+    E --> F{Usuário quer personalização avançada?}
+    F -- Não --> G[Usa página padrão]
+    F -- Sim --> H[Contato para orçamento personalizado]

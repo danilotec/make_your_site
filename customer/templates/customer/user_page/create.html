@@ -1,0 +1,15 @@
+{% extends "customer/base/base.html" %}
+
+{% block content %}
+<div class="container" style="max-width: 600px; margin: 40px auto;">
+    <h2>Criar Página</h2>
+    <p>Preencha as informações da sua página.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary">Criar Página</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant U as Usuário
+    participant V as View (create/edit)
+    participant F as PageForm
+    participant M as Model Page
+    participant DB as Banco de Dados
+    participant T as Template
+
+    U->>V: GET /create_page/
+    V->>F: Criar form vazio
+    V->>T: Renderizar formulário
+
+    U->>V: POST /create_page/ + dados + imagem
+    V->>F: Validar form com request.POST + request.FILES
+    F-->>V: Form válido
+
+    V->>M: Criar/Atualizar Page
+    M->>DB: Salvar dados e imagem
+
+    DB-->>V: Registro salvo
+    V->>T: Renderizar página criada/editada

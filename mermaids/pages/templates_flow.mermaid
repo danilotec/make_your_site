@@ -1,0 +1,10 @@
+flowchart LR
+    A[View envia contexto para template] --> B[Django Template Engine]
+    B --> C[page_detail.html processado]
+    C --> D[Renderiza título da página]
+    C --> E[Renderiza conteúdo da página]
+    C --> F{Tem imagem?}
+    F -- Sim --> G[Renderiza header com background-image]
+    F -- Não --> H[Renderiza header padrão]
+    G --> I[Mostra página final ao usuário]
+    H --> I[Mostra página final ao usuário]

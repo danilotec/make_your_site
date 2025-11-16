@@ -1,0 +1,181 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>{% block title %}OmniSistems Dashboard{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Ícones Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+    body {
+        background-color: var(--bs-body-bg);
+        color: var(--bs-body-color);
+    }
+
+    .navbar {
+        background: var(--bs-primary);
+        background: linear-gradient(90deg, var(--bs-primary), #003c7a);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .card {
+        background-color: var(--bs-body-bg);
+        color: var(--bs-body-color);
+        border-radius: 14px;
+        border: 1px solid var(--bs-border-color);
+    }
+
+    .sidebar-card {
+        background-color: var(--bs-body-bg);
+        color: var(--bs-body-color);
+        border: 1px solid var(--bs-border-color);
+        border-radius: 14px;
+    }
+
+    .nav-link {
+        color: var(--bs-body-color);
+        font-weight: 500;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+        background: rgba(var(--bs-primary-rgb), 0.1);
+        border-radius: 8px;
+    }
+
+    footer {
+        color: var(--bs-secondary-color);
+    }
+</style>
+
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="{% url 'customer:create_page' %}">
+            <i class="bi bi-stars"></i> OmniSistems
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="topNav">
+
+            <!-- Menu mobile -->
+            <ul class="navbar-nav d-lg-none mt-3">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'customer:create_page' %}">
+                        <i class="bi bi-pencil-square"></i> Criar ou Editar
+                    </a>
+                </li>
+
+                {% if page.id %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'customer:page_view' page.title page.id %}">
+                        <i class="bi bi-globe"></i> Ver Site
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+
+            <!-- Menu do usuário -->
+            <ul class="navbar-nav ms-auto align-items-center">
+
+                <!-- Modo escuro -->
+                <li class="nav-item me-3">
+                    <i class="bi bi-moon-stars-fill text-white fs-5 theme-toggle"
+                       onclick="toggleTheme()"></i>
+                </li>
+
+                {% if user.is_authenticated %}
+                <li class="nav-item me-2">
+                    <span class="nav-link text-white">
+                        <i class="bi bi-person-circle"></i>
+                        {{ user.get_full_name|default:user.username }}
+                    </span>
+                </li>
+                <li class="nav-item">
+                    <form method="post" action="{% url 'customer:logout_view' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-light">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </button>
+                    </form>
+                </li>
+                {% else %}
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="{% url 'customer:login_view' %}">
+                        Login
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+<!-- Layout -->
+<div class="container-fluid mt-4">
+    <div class="row">
+
+        <!-- Sidebar Desktop -->
+        <aside class="col-12 col-md-3 col-lg-2 mb-3 d-none d-lg-block">
+            <div class="sidebar-card shadow-sm p-3">
+                <nav class="nav flex-column">
+
+                    <a class="nav-link py-2" href="{% url 'customer:create_page' %}">
+                        <i class="bi bi-pencil-square"></i> Criar ou Editar
+                    </a>
+
+                    {% if page.id %}
+                    <a class="nav-link py-2" href="{% url 'customer:page_view' page.title page.id %}">
+                        <i class="bi bi-globe"></i> Ver Site
+                    </a>
+                    {% endif %}
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Conteúdo -->
+        <main class="col-12 col-md-9 col-lg-10">
+            <div class="card shadow-sm p-4">
+                {% block content %}
+                {% endblock %}
+            </div>
+        </main>
+
+    </div>
+
+    <footer class="mt-4 text-muted small text-center">
+        <div class="py-3">
+            © {{ now.year }} OmniSistems — Todos os direitos reservados
+        </div>
+    </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function toggleTheme() {
+    const html = document.documentElement;
+    const current = html.getAttribute("data-bs-theme");
+    html.setAttribute("data-bs-theme", current === "light" ? "dark" : "light");
+}
+</script>
+
+</body>
+</html>

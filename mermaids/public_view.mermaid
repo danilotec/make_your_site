@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant U as Visitante
+    participant V as page_public_view
+    participant DB as Banco de Dados
+    participant T as Template Público
+
+    U->>V: GET /page/<title>/<id>
+    V->>DB: Buscar Page por ID
+    DB-->>V: Retorna Page
+    V->>T: Render template público
+    T-->>U: Exibe página com imagem, conteúdo e links
